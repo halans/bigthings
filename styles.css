@@ -182,8 +182,10 @@ section.alt { background: var(--cream-2); border-top: 2px solid var(--line); bor
 
 /* ---------- Screenshots ---------- */
 
-.screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
-.screens figure { margin: 0; text-align: center; }
+.screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 1100px) { .screens { grid-template-columns: repeat(2, 1fr); max-width: 720px; margin: 0 auto; } }
+.screens figure { margin: 0; text-align: center; min-width: 0; }
+.screens .phone { width: 100%; max-width: 320px; }
 .screens figcaption { margin-top: 18px; font-weight: 600; }
 .screens figcaption span { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.95rem; }
 
@@ -194,6 +196,15 @@ section.alt { background: var(--cream-2); border-top: 2px solid var(--line); bor
   background: var(--paper); border: 2px solid var(--ink); border-left: 8px solid var(--sun);
   border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 3px 0 var(--shadow);
 }
+.duo-shots { grid-column: 1 / -1; display: flex; gap: 40px; align-items: flex-end; justify-content: center; margin-top: 24px; }
+.duo-shots figure { margin: 0; text-align: center; min-width: 0; }
+.duo-shots figure:first-child { flex: 0 1 260px; }
+.duo-shots figure:last-child { flex: 0 1 600px; }
+.duo-shots figcaption { margin-top: 18px; font-weight: 600; }
+.duo-shots figcaption span { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.95rem; }
+/* An iPhone Duo outline: squarer than the phone frame, for the outer and inner displays. */
+.device { border: 3px solid var(--ink); border-radius: 30px; padding: 8px; background: #0E0D0B; box-shadow: 0 8px 0 var(--shadow); }
+.device img { border-radius: 22px; width: 100%; height: auto; }
 .callout ul { margin: 10px 0 0; padding-left: 20px; color: var(--ink-soft); }
 .callout li + li { margin-top: 6px; }
 
@@ -234,6 +245,9 @@ section.alt { background: var(--cream-2); border-top: 2px solid var(--line); bor
   .hero .wrap, .duo { grid-template-columns: 1fr; }
   .hero { padding-top: 16px; }
   .hero .phone { transform: none; }
+  .duo-shots { flex-direction: column; align-items: center; }
+  .duo-shots figure:first-child { width: min(260px, 70vw); }
+  .duo-shots figure:last-child { width: 100%; }
   .stats ul { grid-template-columns: repeat(2, 1fr); }
   .screens { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
   .site-nav { display: none; }
